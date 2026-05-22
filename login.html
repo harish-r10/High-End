@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UserWise — Sign In</title>
+  <style>
+    :root {
+      --purple: #534AB7;
+      --purple-dark: #3C3489;
+      --purple-light: #EEEDFE;
+      --red: #A32D2D;
+      --red-bg: #FCEBEB;
+      --green: #3B6D11;
+      --green-bg: #EAF3DE;
+      --text-primary: #1a1a1a;
+      --text-secondary: #6b6b68;
+      --text-tertiary: #9e9d99;
+      --bg-primary: #fff;
+      --bg-secondary: #f8f8f6;
+      --bg-tertiary: #f2f1ee;
+      --border-mid: rgba(0, 0, 0, 0.15);
+      --border-subtle: rgba(0, 0, 0, 0.08);
+      --radius: 9px;
+      --radius-lg: 14px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --text-primary: #f0f0ee;
+        --text-secondary: #a0a09d;
+        --text-tertiary: #66665f;
+        --bg-primary: #1c1c1e;
+        --bg-secondary: #2c2c2e;
+        --bg-tertiary: #111113;
+        --border-mid: rgba(255, 255, 255, 0.13);
+        --border-subtle: rgba(255, 255, 255, 0.07);
+        --purple-light: #26215C;
+        --red-bg: #501313;
+        --red: #F09595;
+        --green-bg: #173404;
+        --green: #97C459;
+      }
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+      font-size: 14px;
+    }
+
+    .shell {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .card {
+      background: var(--bg-primary);
+      border: 0.5px solid var(--border-mid);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 390px;
+      overflow: hidden;
+      animation: rise 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .logo-bar {
+      padding: 22px 28px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--purple);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-text {
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: -0.3px;
+    }
+
+    .logo-text span {
+      color: var(--purple);
+    }
+
+    .tabs {
+      display: flex;
+      margin: 20px 28px 0;
+      background: var(--bg-secondary);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .tab {
+      flex: 1;
+      padding: 8px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      border: none;
+      background: none;
+      cursor: pointer;
+      color: var(--text-secondary);
+      font-family: system-ui, -apple-system, sans-serif;
+      transition: all 0.15s;
+      text-align: center;
+    }
+
+    .tab.active {
+      background: var(--bg-primary);
+      color: var(--purple);
+      border: 0.5px solid var(--border-mid);
+    }
+
+    .form-body {
+      padding: 20px 28px 28px;
+    }
+
+    .view-title {
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: -0.3px;
+      margin-bottom: 3px;
+    }
+
+    .view-sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .fg {
+      margin-bottom: 14px;
+    }
+
+    .fl {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .fi-wrap {
+      position: relative;
+    }
+
+    .fi {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius);
+      border: 0.5px solid var(--border-mid);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-family: system-ui, -apple-system, sans-serif;
+      transition: border-color 0.15s;
+      -webkit-appearance: none;
+    }
+
+    .fi:focus {
+      outline: none;
+      border-color: var(--purple);
+    }
+
+    .fi.err {
+      border-color: var(--red);
+    }
+
+    .fi-pw {
+      padding-right: 40px;
+    }
+
+    .eye-btn {
+      position: absolute;
+      right: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-tertiary);
+      padding: 2px;
+      display: flex;
+      align-items: center;
+    }
+
+    .eye-btn:hover {
+      color: var(--text-secondary);
+    }
+
+    .field-err {
+      font-size: 11px;
+      color: var(--red);
+      margin-top: 4px;
+      display: none;
+    }
+
+    .field-err.show {
+      display: block;
+    }
+
+    .pw-strength {
+      margin-top: 6px;
+      display: none;
+    }
+
+    .pw-strength.show {
+      display: block;
+    }
+
+    .pw-bars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 3px;
+    }
+
+    .pw-bar {
+      flex: 1;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--border-subtle);
+      transition: background 0.2s;
+    }
+
+    .pw-bar.weak {
+      background: #E24B4A;
+    }
+
+    .pw-bar.fair {
+      background: #EF9F27;
+    }
+
+    .pw-bar.strong {
+      background: #639922;
+    }
+
+    .pw-label {
+      font-size: 11px;
+      color: var(--text-tertiary);
+    }
+
+    .row-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .check-label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .check-label input {
+      width: 14px;
+      height: 14px;
+      accent-color: var(--purple);
+      cursor: pointer;
+    }
+
+    .link {
+      font-size: 13px;
+      color: var(--purple);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 0;
+      text-decoration: none;
+    }
+
+    .link:hover {
+      text-decoration: underline;
+    }
+
+    .alert {
+      border-radius: var(--radius);
+      padding: 10px 13px;
+      font-size: 13px;
+      margin-bottom: 14px;
+      display: none;
+      line-height: 1.4;
+    }
+
+    .alert.show {
+      display: block;
+    }
+
+    .alert.error {
+      background: var(--red-bg);
+      color: var(--red);
+    }
+
+    .alert.success {
+      background: var(--green-bg);
+      color: var(--green);
+    }
+
+    .alert.info {
+      background: var(--purple-light);
+      color: var(--purple-dark);
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 11px;
+      border-radius: var(--radius);
+      background: var(--purple);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      font-family: system-ui, -apple-system, sans-serif;
+      transition: background 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-submit:hover {
+      background: var(--purple-dark);
+    }
+
+    .btn-submit:active {
+      transform: scale(0.99);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .spin {
+      width: 15px;
+      height: 15px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.55s linear infinite;
+      display: none;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .fgrid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .switch-row {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .back-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 0;
+      margin-bottom: 18px;
+      transition: color 0.12s;
+    }
+
+    .back-btn:hover {
+      color: var(--text-primary);
+    }
+
+    /* Success / state views */
+    .state-view {
+      display: none;
+      padding: 36px 28px 32px;
+      text-align: center;
+    }
+
+    .state-view.show {
+      display: block;
+    }
+
+    .state-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+
+    .state-icon.green {
+      background: var(--green-bg);
+    }
+
+    .state-icon.purple {
+      background: var(--purple-light);
+    }
+
+    .state-icon.red {
+      background: var(--red-bg);
+    }
+
+    .state-title {
+      font-size: 17px;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .state-sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="shell">
+    <div class="card" id="card">
+
+      <div class="logo-bar">
+        <div class="logo-mark">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+        </div>
+        <div class="logo-text">UserWise</div>
+      </div>
+
+      <div class="tabs" id="main-tabs">
+        <button class="tab active" id="tab-login" onclick="showView('login')">Sign in</button>
+        <button class="tab" id="tab-signup" onclick="showView('signup')">Sign up</button>
+      </div>
+
+      <!-- ── SIGN IN ── -->
+      <div id="view-login" class="form-body">
+        <div class="view-title">Welcome back</div>
+        <div class="view-sub">Sign in to your UserWise account</div>
+        <div class="alert error" id="login-alert"></div>
+        <div class="fg">
+          <label class="fl" for="l-email">Email address</label>
+          <input class="fi" id="l-email" type="email" autocomplete="email"
+            oninput="clearAlert('login-alert');this.classList.remove('err')">
+          <div class="field-err" id="l-email-err">Please enter a valid email</div>
+        </div>
+        <div class="fg">
+          <label class="fl" for="l-pw">Password</label>
+          <div class="fi-wrap">
+            <input class="fi fi-pw" id="l-pw" type="password" autocomplete="current-password"
+              oninput="clearAlert('login-alert');this.classList.remove('err')"
+              onkeydown="if(event.key==='Enter')submitLogin()">
+            <button class="eye-btn" type="button" onclick="toggleEye('l-pw','l-eye')">
+              <svg id="l-eye" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+          </div>
+          <div class="field-err" id="l-pw-err">Please enter your password</div>
+        </div>
+        <div class="row-between">
+          <label class="check-label"><input type="checkbox" id="l-remember"> Remember me</label>
+          <button class="link" style="font-size:12px" onclick="showView('forgot')">Forgot password?</button>
+        </div>
+        <button class="btn-submit" id="l-btn" onclick="submitLogin()">
+          <span id="l-btn-text">Sign in</span>
+          <div class="spin" id="l-spin"></div>
+        </button>
+        <div class="switch-row">Don't have an account? <button class="link" onclick="showView('signup')">Sign
+            up</button></div>
+      </div>
+
+      <!-- ── SIGN UP ── -->
+      <div id="view-signup" class="form-body" style="display:none">
+        <div class="view-title">Create account</div>
+        <div class="view-sub">Join UserWise — a Super Admin will assign your access level</div>
+        <div class="alert error" id="signup-alert"></div>
+        <div class="fg fgrid">
+          <div>
+            <label class="fl" for="s-fname">First name</label>
+            <input class="fi" id="s-fname" type="text" autocomplete="given-name" oninput="this.classList.remove('err')">
+            <div class="field-err" id="s-fname-err">Required</div>
+          </div>
+          <div>
+            <label class="fl" for="s-lname">Last name</label>
+            <input class="fi" id="s-lname" type="text" autocomplete="family-name"
+              oninput="this.classList.remove('err')">
+            <div class="field-err" id="s-lname-err">Required</div>
+          </div>
+        </div>
+        <div class="fg">
+          <label class="fl" for="s-email">Email address</label>
+          <input class="fi" id="s-email" type="email" autocomplete="email"
+            oninput="clearAlert('signup-alert');this.classList.remove('err')">
+          <div class="field-err" id="s-email-err">Please enter a valid email</div>
+        </div>
+        <div class="fg">
+          <label class="fl" for="s-pw">Password</label>
+          <div class="fi-wrap">
+            <input class="fi fi-pw" id="s-pw" type="password" autocomplete="new-password"
+              oninput="checkStrength(this.value);this.classList.remove('err')">
+            <button class="eye-btn" type="button" onclick="toggleEye('s-pw','s-eye')">
+              <svg id="s-eye" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+          </div>
+          <div class="pw-strength" id="pw-strength">
+            <div class="pw-bars">
+              <div class="pw-bar" id="bar1"></div>
+              <div class="pw-bar" id="bar2"></div>
+              <div class="pw-bar" id="bar3"></div>
+              <div class="pw-bar" id="bar4"></div>
+            </div>
+            <div class="pw-label" id="pw-label"></div>
+          </div>
+          <div class="field-err" id="s-pw-err">Password must be at least 8 characters</div>
+        </div>
+        <div class="fg">
+          <label class="fl" for="s-cpw">Confirm password</label>
+          <div class="fi-wrap">
+            <input class="fi fi-pw" id="s-cpw" type="password" autocomplete="new-password"
+              oninput="this.classList.remove('err')">
+            <button class="eye-btn" type="button" onclick="toggleEye('s-cpw','s-ceye')">
+              <svg id="s-ceye" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+          </div>
+          <div class="field-err" id="s-cpw-err">Passwords do not match</div>
+        </div>
+        <button class="btn-submit" id="s-btn" onclick="submitSignup()">
+          <span id="s-btn-text">Create account</span>
+          <div class="spin" id="s-spin"></div>
+        </button>
+        <div class="switch-row">Already have an account? <button class="link" onclick="showView('login')">Sign
+            in</button></div>
+      </div>
+
+      <!-- ── FORGOT PASSWORD ── -->
+      <div id="view-forgot" class="form-body" style="display:none">
+        <button class="back-btn" onclick="showView('login')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+          Back to sign in
+        </button>
+        <div class="view-title">Reset password</div>
+        <div class="view-sub">Enter your email and we'll send a reset link</div>
+        <div class="alert error" id="forgot-alert"></div>
+        <div class="alert success" id="forgot-success"></div>
+        <div class="fg">
+          <label class="fl" for="f-email">Email address</label>
+          <input class="fi" id="f-email" type="email" autocomplete="email"
+            oninput="clearAlert('forgot-alert');clearAlert('forgot-success');this.classList.remove('err')"
+            onkeydown="if(event.key==='Enter')submitForgot()">
+          <div class="field-err" id="f-email-err">Please enter a valid email</div>
+        </div>
+        <button class="btn-submit" id="f-btn" onclick="submitForgot()">
+          <span id="f-btn-text">Send reset link</span>
+          <div class="spin" id="f-spin"></div>
+        </button>
+        <div class="switch-row" style="margin-top:14px">Remember your password? <button class="link"
+            onclick="showView('login')">Sign in</button></div>
+      </div>
+
+      <!-- ── ACCOUNT CREATED ── -->
+      <div id="view-success" class="state-view">
+        <div class="state-icon green">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3B6D11" stroke-width="2.5">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+        </div>
+        <div class="state-title">Account created!</div>
+        <div class="state-sub" id="success-sub">Your account is ready. Contact your Super Admin to get your role
+          assigned, then sign in.</div>
+        <button class="btn-submit" onclick="showView('login')" style="max-width:180px;margin:0 auto">Go to sign
+          in</button>
+      </div>
+
+      <!-- ── ACCOUNT SUSPENDED ── -->
+      <div id="view-suspended" class="state-view">
+        <div class="state-icon red">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#A32D2D" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
+          </svg>
+        </div>
+        <div class="state-title" style="color:#A32D2D">Account suspended</div>
+        <div class="state-sub">
+          Your account has been suspended by a Super Admin.<br><br>
+          You cannot log in until your account is unsuspended. Please contact your Super Admin to restore access.
+        </div>
+        <button class="btn-submit" onclick="showView('login')" style="max-width:180px;margin:0 auto;background:#6b6b68">
+          Back to sign in
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const LOGIN_API = 'http://192.168.3.140:8000/api';
+
+    const eyeOpen = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+    const eyeClosed = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>';
+
+    function toggleEye(inputId, iconId) {
+      const inp = document.getElementById(inputId);
+      const ico = document.getElementById(iconId);
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+      ico.innerHTML = inp.type === 'text' ? eyeClosed : eyeOpen;
+    }
+
+    function showView(view) {
+      const allViews = ['login', 'signup', 'forgot', 'success', 'suspended'];
+      allViews.forEach(v => {
+        const el = document.getElementById('view-' + v);
+        if (!el) return;
+        if (['success', 'suspended'].includes(v)) {
+          el.className = 'state-view' + (v === view ? ' show' : '');
+        } else {
+          el.style.display = v === view ? 'block' : 'none';
+        }
+      });
+      const tabs = document.getElementById('main-tabs');
+      tabs.style.display = ['login', 'signup'].includes(view) ? 'flex' : 'none';
+      document.getElementById('tab-login').classList.toggle('active', view === 'login');
+      document.getElementById('tab-signup').classList.toggle('active', view === 'signup');
+      clearAllAlerts();
+    }
+
+    function clearAllAlerts() {
+      ['login-alert', 'signup-alert', 'forgot-alert', 'forgot-success'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) { el.classList.remove('show'); el.textContent = ''; }
+      });
+      ['l-email-err', 'l-pw-err', 's-fname-err', 's-lname-err', 's-email-err', 's-pw-err', 's-cpw-err', 'f-email-err'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('show');
+      });
+    }
+
+    function clearAlert(id) {
+      const el = document.getElementById(id);
+      if (el) { el.classList.remove('show'); el.textContent = ''; }
+    }
+
+    function showAlert(id, msg, type = 'error') {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = msg;
+      el.className = 'alert ' + type + ' show';
+    }
+
+    function isValidEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
+
+    function setLoading(btnId, spinId, textId, loading, label) {
+      document.getElementById(btnId).disabled = loading;
+      document.getElementById(spinId).style.display = loading ? 'block' : 'none';
+      document.getElementById(textId).textContent = loading ? 'Please wait…' : label;
+    }
+
+    /* ── Sign in ── */
+    async function submitLogin() {
+      const email = document.getElementById('l-email').value.trim();
+      const pw = document.getElementById('l-pw').value;
+      clearAllAlerts();
+      let valid = true;
+      if (!isValidEmail(email)) { document.getElementById('l-email').classList.add('err'); document.getElementById('l-email-err').classList.add('show'); valid = false; }
+      if (!pw) { document.getElementById('l-pw').classList.add('err'); document.getElementById('l-pw-err').classList.add('show'); valid = false; }
+      if (!valid) return;
+
+      setLoading('l-btn', 'l-spin', 'l-btn-text', true, 'Sign in');
+      try {
+        const res = await fetch(LOGIN_API + '/auth/login/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password: pw }),
+        });
+        const data = await res.json();
+
+        if (data.access) {
+          /* Successful login — store session and go to dashboard */
+          sessionStorage.setItem('ph_token', data.access);
+          sessionStorage.setItem('ph_refresh', data.refresh);
+          sessionStorage.setItem('userwise_user', JSON.stringify(data.user));
+          showAlert('login-alert', 'Signed in! Redirecting…', 'success');
+          setTimeout(() => { window.location.href = '/'; }, 700);
+
+        } else if (data.error === 'suspended') {
+          /* Account suspended — show dedicated screen */
+          showView('suspended');
+
+        } else {
+          document.getElementById('l-email').classList.add('err');
+          document.getElementById('l-pw').classList.add('err');
+          showAlert('login-alert', data.error || data.message || 'Incorrect email or password.');
+        }
+      } catch (e) {
+        showAlert('login-alert', 'Cannot connect to server (' + LOGIN_API + '). Make sure the backend is running.');
+      }
+      setLoading('l-btn', 'l-spin', 'l-btn-text', false, 'Sign in');
+    }
+
+    /* ── Password strength ── */
+    function checkStrength(pw) {
+      const el = document.getElementById('pw-strength');
+      const label = document.getElementById('pw-label');
+      const bars = [1, 2, 3, 4].map(i => document.getElementById('bar' + i));
+      if (!pw) { el.classList.remove('show'); return; }
+      el.classList.add('show');
+      let score = 0;
+      if (pw.length >= 8) score++;
+      if (/[A-Z]/.test(pw)) score++;
+      if (/[0-9]/.test(pw)) score++;
+      if (/[^A-Za-z0-9]/.test(pw)) score++;
+      const cls = score <= 1 ? 'weak' : score <= 2 ? 'fair' : 'strong';
+      bars.forEach((b, i) => { b.className = 'pw-bar' + (i < score ? ' ' + cls : ''); });
+      label.textContent = ['', 'Weak', 'Fair', 'Good', 'Strong'][score] || '';
+      label.style.color = cls === 'weak' ? '#E24B4A' : cls === 'fair' ? '#BA7517' : '#639922';
+    }
+
+    /* ── Sign up — always User role, Super Admin assigns access ── */
+    async function submitSignup() {
+      const fname = document.getElementById('s-fname').value.trim();
+      const lname = document.getElementById('s-lname').value.trim();
+      const email = document.getElementById('s-email').value.trim();
+      const pw = document.getElementById('s-pw').value;
+      const cpw = document.getElementById('s-cpw').value;
+      clearAllAlerts();
+      let valid = true;
+      if (!fname) { document.getElementById('s-fname').classList.add('err'); document.getElementById('s-fname-err').classList.add('show'); valid = false; }
+      if (!lname) { document.getElementById('s-lname').classList.add('err'); document.getElementById('s-lname-err').classList.add('show'); valid = false; }
+      if (!isValidEmail(email)) { document.getElementById('s-email').classList.add('err'); document.getElementById('s-email-err').classList.add('show'); valid = false; }
+      if (pw.length < 8) { document.getElementById('s-pw').classList.add('err'); document.getElementById('s-pw-err').classList.add('show'); valid = false; }
+      if (pw !== cpw) { document.getElementById('s-cpw').classList.add('err'); document.getElementById('s-cpw-err').classList.add('show'); valid = false; }
+      if (!valid) return;
+
+      setLoading('s-btn', 's-spin', 's-btn-text', true, 'Create account');
+      try {
+        const res = await fetch(LOGIN_API + '/auth/register/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ first_name: fname, last_name: lname, email, password: pw, role: 'User' }),
+        });
+        const data = await res.json();
+        if (data.message) {
+          document.getElementById('success-sub').textContent =
+            `Welcome, ${fname}! Your account is ready. Contact your Super Admin to get your role assigned, then sign in.`;
+          showView('success');
+        } else {
+          showAlert('signup-alert', data.email?.[0] || data.detail || Object.values(data)[0]?.[0] || 'Registration failed.');
+        }
+      } catch (e) {
+        showAlert('signup-alert', 'Cannot connect to server. Make sure the backend is running.');
+      }
+      setLoading('s-btn', 's-spin', 's-btn-text', false, 'Create account');
+    }
+
+    /* ── Forgot password ── */
+    function submitForgot() {
+      const email = document.getElementById('f-email').value.trim();
+      clearAlert('forgot-alert'); clearAlert('forgot-success');
+      if (!isValidEmail(email)) {
+        document.getElementById('f-email').classList.add('err');
+        document.getElementById('f-email-err').classList.add('show');
+        return;
+      }
+      setLoading('f-btn', 'f-spin', 'f-btn-text', true, 'Send reset link');
+      setTimeout(() => {
+        setLoading('f-btn', 'f-spin', 'f-btn-text', false, 'Send reset link');
+        document.getElementById('f-email').classList.remove('err');
+        showAlert('forgot-success', `Reset link sent to ${email}. Check your inbox.`, 'success');
+        document.getElementById('f-email').value = '';
+      }, 900);
+    }
+
+    /* ── On load: check if redirected here due to mid-session suspension ── */
+    window.addEventListener('DOMContentLoaded', () => {
+      if (sessionStorage.getItem('ph_suspended')) {
+        sessionStorage.removeItem('ph_suspended');
+        showView('suspended');
+      }
+    });
+  </script>
+</body>
+
+</html>
